@@ -58,6 +58,11 @@ def run(
                 fh.write(stderr)
 
     if proc.returncode != 0 and not allow_fail:
-        raise RuntimeError(f"command failed: {' '.join(cmd_list)} (exit {proc.returncode})")
+        detail = ""
+        if stderr:
+            detail = f" stderr: {stderr.strip()}"
+        raise RuntimeError(
+            f"command failed: {' '.join(cmd_list)} (exit {proc.returncode}){detail}"
+        )
 
     return RunResult(cmd=cmd_list, returncode=proc.returncode, stdout=stdout, stderr=stderr)
